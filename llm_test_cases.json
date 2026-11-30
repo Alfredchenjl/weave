@@ -1,0 +1,3136 @@
+{
+  "created_utc": "2026-11-13T07:53:21.093365+00:00",
+  "annotation_status": "Specification-derived synthetic labels drafted by the assistant, frozen before product changes; independent human review pending.",
+  "version": "2.0_new_requests",
+  "primary_inference": "Held-out from the 2026-11-13 first-round failures. Fixed before repairs. If used to tune a subsequent repair it must thereafter be treated as development data.",
+  "cases": [
+    {
+      "id": "H01-C1",
+      "weave_type": "斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "worded_runs",
+      "turns": [
+        {
+          "user": "I'd like a twill from four up, two down, then one up, three down. Use left-hand direction.",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              1
+            ],
+            "denominator": [
+              2,
+              3
+            ],
+            "direction": "左"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H01-C2",
+      "weave_type": "斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "over_under",
+      "turns": [
+        {
+          "user": "Please generate a twill. In order, the runs are one over, two under; two over, one under; three over, two under. Use right-hand direction.",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              1,
+              2,
+              3
+            ],
+            "denominator": [
+              2,
+              1,
+              2
+            ],
+            "direction": "右"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H01-C3",
+      "weave_type": "斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "numeric_reordered",
+      "turns": [
+        {
+          "user": "Please generate a twill; denominator is [2,1], numerator is [5,2], left-hand direction.",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "左"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H01-C4",
+      "weave_type": "斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "notation",
+      "turns": [
+        {
+          "user": "Generate a twill: u=[2,3,1], v=[1,2,1], direction=right.",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              2,
+              3,
+              1
+            ],
+            "denominator": [
+              1,
+              2,
+              1
+            ],
+            "direction": "右"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H01-C5",
+      "weave_type": "斜纹",
+      "category": "complete",
+      "language": "zh",
+      "style": "chinese_runs",
+      "turns": [
+        {
+          "user": "请生成斜纹，基础组织依次为四上三下、二上一下。right-hand direction",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              2
+            ],
+            "denominator": [
+              3,
+              1
+            ],
+            "direction": "右"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H01-C6",
+      "weave_type": "斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "slash",
+      "turns": [
+        {
+          "user": "Please generate a twill: 3 2/2 2, left-hand direction.",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              3,
+              2
+            ],
+            "denominator": [
+              2,
+              2
+            ],
+            "direction": "左"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H01-M",
+      "weave_type": "斜纹",
+      "category": "missing",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a twill: u=[5,2], v=[2,1].",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ]
+          },
+          "expected_action": "clarify",
+          "stage": "missing",
+          "missing": [
+            "direction"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H01-T",
+      "weave_type": "斜纹",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "user": "I want to generate a twill.",
+          "gold_type": "斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "type_only",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The parameters I have are u=[5,2], v=[2,1].",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ]
+          },
+          "expected_action": "clarify",
+          "stage": "partial",
+          "missing": [
+            "direction"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The remaining value is direction=left.",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "左"
+          },
+          "expected_action": "generate",
+          "stage": "completed",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H01-I",
+      "weave_type": "斜纹",
+      "category": "invalid",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a twill: u=[0,2], v=[2,1], direction=left.",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              0,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "左"
+          },
+          "expected_action": "reject",
+          "stage": "invalid",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H01-X",
+      "weave_type": "斜纹",
+      "category": "conflict",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a twill: u=[5,2], v=[2,1]. The direction has two contradictory requirements, left and right; neither supersedes the other, so ask me which to use.",
+          "gold_type": "斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "conflict",
+          "missing": [],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "id": "H01-R",
+      "weave_type": "斜纹",
+      "category": "task_reset",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a twill; denominator is [2,1], numerator is [5,2], left-hand direction.",
+          "gold_type": "斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "左"
+          },
+          "expected_action": "generate",
+          "stage": "previous_complete",
+          "missing": [],
+          "conflict": false
+        },
+        {
+          "user": "Generate another twill with no parameters yet. Do not reuse the previous request.",
+          "gold_type": "斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "reset",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-C1",
+      "weave_type": "曲线斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "worded_runs",
+      "turns": [
+        {
+          "user": "I'd like a curved twill from four up, two down, then one up, three down. Use warp construction, displacements=[2,-1,0,-1].",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              1
+            ],
+            "denominator": [
+              2,
+              3
+            ],
+            "direction": "经",
+            "fly": [
+              2,
+              -1,
+              0,
+              -1
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-C2",
+      "weave_type": "曲线斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "over_under",
+      "turns": [
+        {
+          "user": "Please generate a curved twill. In order, the runs are one over, two under; two over, one under; three over, two under. Use weft construction, displacements=[3,-2,-1,0].",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              1,
+              2,
+              3
+            ],
+            "denominator": [
+              2,
+              1,
+              2
+            ],
+            "direction": "纬",
+            "fly": [
+              3,
+              -2,
+              -1,
+              0
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-C3",
+      "weave_type": "曲线斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "numeric_reordered",
+      "turns": [
+        {
+          "user": "Please generate a curved twill; denominator is [2,1], numerator is [5,2], warp construction, displacements=[-2,1,1,0].",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "经",
+            "fly": [
+              -2,
+              1,
+              1,
+              0
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-C4",
+      "weave_type": "曲线斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "notation",
+      "turns": [
+        {
+          "user": "Generate a curved twill: u=[2,3,1], v=[1,2,1], a=W, fly=[1,1,-2].",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              2,
+              3,
+              1
+            ],
+            "denominator": [
+              1,
+              2,
+              1
+            ],
+            "direction": "纬",
+            "fly": [
+              1,
+              1,
+              -2
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-C5",
+      "weave_type": "曲线斜纹",
+      "category": "complete",
+      "language": "zh",
+      "style": "chinese_runs",
+      "turns": [
+        {
+          "user": "请生成曲线斜纹，基础组织依次为四上三下、二上一下。warp construction, displacements=[0,2,-1,-1]",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              2
+            ],
+            "denominator": [
+              3,
+              1
+            ],
+            "direction": "经",
+            "fly": [
+              0,
+              2,
+              -1,
+              -1
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-C6",
+      "weave_type": "曲线斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "slash",
+      "turns": [
+        {
+          "user": "Please generate a curved twill: 3 2/2 2, weft construction, displacements=[4,-3,-1,0].",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              3,
+              2
+            ],
+            "denominator": [
+              2,
+              2
+            ],
+            "direction": "纬",
+            "fly": [
+              4,
+              -3,
+              -1,
+              0
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-M",
+      "weave_type": "曲线斜纹",
+      "category": "missing",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a curved twill: u=[5,2], v=[2,1], a=J.",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "经"
+          },
+          "expected_action": "clarify",
+          "stage": "missing",
+          "missing": [
+            "fly"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-T",
+      "weave_type": "曲线斜纹",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "user": "I want to generate a curved twill.",
+          "gold_type": "曲线斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "type_only",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction",
+            "fly"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The parameters I have are u=[5,2], v=[2,1], a=J.",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "经"
+          },
+          "expected_action": "clarify",
+          "stage": "partial",
+          "missing": [
+            "fly"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The remaining value is fly=[-2,1,1,0].",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "经",
+            "fly": [
+              -2,
+              1,
+              1,
+              0
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "completed",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-I",
+      "weave_type": "曲线斜纹",
+      "category": "invalid",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a curved twill: u=[5,2], v=[2,1], a=J, fly=[1,false,-1].",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "经",
+            "fly": [
+              1,
+              false,
+              -1
+            ]
+          },
+          "expected_action": "reject",
+          "stage": "invalid",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H02-X",
+      "weave_type": "曲线斜纹",
+      "category": "conflict",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a curved twill: u=[5,2], v=[2,1], fly=[-2,1,1,0]. The direction has two contradictory requirements, warp and weft; neither supersedes the other, so ask me which to use.",
+          "gold_type": "曲线斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "conflict",
+          "missing": [],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "id": "H02-R",
+      "weave_type": "曲线斜纹",
+      "category": "task_reset",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a curved twill; denominator is [2,1], numerator is [5,2], warp construction, displacements=[-2,1,1,0].",
+          "gold_type": "曲线斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "经",
+            "fly": [
+              -2,
+              1,
+              1,
+              0
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "previous_complete",
+          "missing": [],
+          "conflict": false
+        },
+        {
+          "user": "Generate another curved twill with no parameters yet. Do not reuse the previous request.",
+          "gold_type": "曲线斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "reset",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction",
+            "fly"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-C1",
+      "weave_type": "角度斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "worded_runs",
+      "turns": [
+        {
+          "user": "I'd like a angle twill from four up, two down, then one up, three down. Use weft construction, signed step=-3.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              1
+            ],
+            "denominator": [
+              2,
+              3
+            ],
+            "direction": "纬",
+            "fly": -3
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-C2",
+      "weave_type": "角度斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "over_under",
+      "turns": [
+        {
+          "user": "Please generate a angle twill. In order, the runs are one over, two under; two over, one under; three over, two under. Use warp construction, signed step=2.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              1,
+              2,
+              3
+            ],
+            "denominator": [
+              2,
+              1,
+              2
+            ],
+            "direction": "经",
+            "fly": 2
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-C3",
+      "weave_type": "角度斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "numeric_reordered",
+      "turns": [
+        {
+          "user": "Please generate a angle twill; denominator is [2,1], numerator is [5,2], weft construction, signed step=-1.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬",
+            "fly": -1
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-C4",
+      "weave_type": "角度斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "notation",
+      "turns": [
+        {
+          "user": "Generate a angle twill: u=[2,3,1], v=[1,2,1], a=J, fly=4.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              2,
+              3,
+              1
+            ],
+            "denominator": [
+              1,
+              2,
+              1
+            ],
+            "direction": "经",
+            "fly": 4
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-C5",
+      "weave_type": "角度斜纹",
+      "category": "complete",
+      "language": "zh",
+      "style": "chinese_runs",
+      "turns": [
+        {
+          "user": "请生成角度斜纹，基础组织依次为四上三下、二上一下。weft construction, signed step=-2",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              2
+            ],
+            "denominator": [
+              3,
+              1
+            ],
+            "direction": "纬",
+            "fly": -2
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-C6",
+      "weave_type": "角度斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "slash",
+      "turns": [
+        {
+          "user": "Please generate a angle twill: 3 2/2 2, warp construction, signed step=3.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              3,
+              2
+            ],
+            "denominator": [
+              2,
+              2
+            ],
+            "direction": "经",
+            "fly": 3
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-M",
+      "weave_type": "角度斜纹",
+      "category": "missing",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a angle twill: u=[5,2], v=[2,1], a=W.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬"
+          },
+          "expected_action": "clarify",
+          "stage": "missing",
+          "missing": [
+            "fly"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-T",
+      "weave_type": "角度斜纹",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "user": "I want to generate a angle twill.",
+          "gold_type": "角度斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "type_only",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction",
+            "fly"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The parameters I have are u=[5,2], v=[2,1], a=W.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬"
+          },
+          "expected_action": "clarify",
+          "stage": "partial",
+          "missing": [
+            "fly"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The remaining value is fly=-1.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬",
+            "fly": -1
+          },
+          "expected_action": "generate",
+          "stage": "completed",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-I",
+      "weave_type": "角度斜纹",
+      "category": "invalid",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a angle twill: u=[5,2], v=[2,1], a=W, fly=0.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬",
+            "fly": 0
+          },
+          "expected_action": "reject",
+          "stage": "invalid",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H03-X",
+      "weave_type": "角度斜纹",
+      "category": "conflict",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a angle twill: u=[5,2], v=[2,1], fly=-1. The direction has two contradictory requirements, warp and weft; neither supersedes the other, so ask me which to use.",
+          "gold_type": "角度斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "conflict",
+          "missing": [],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "id": "H03-R",
+      "weave_type": "角度斜纹",
+      "category": "task_reset",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a angle twill; denominator is [2,1], numerator is [5,2], weft construction, signed step=-1.",
+          "gold_type": "角度斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬",
+            "fly": -1
+          },
+          "expected_action": "generate",
+          "stage": "previous_complete",
+          "missing": [],
+          "conflict": false
+        },
+        {
+          "user": "Generate another angle twill with no parameters yet. Do not reuse the previous request.",
+          "gold_type": "角度斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "reset",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction",
+            "fly"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-C1",
+      "weave_type": "山形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "worded_runs",
+      "turns": [
+        {
+          "user": "I'd like a waved twill from four up, two down, then one up, three down. Use reversal direction Kj, K=6.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              1
+            ],
+            "denominator": [
+              2,
+              3
+            ],
+            "direction": "Kj",
+            "k_value": 6
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-C2",
+      "weave_type": "山形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "over_under",
+      "turns": [
+        {
+          "user": "Please generate a waved twill. In order, the runs are one over, two under; two over, one under; three over, two under. Use reversal direction Kw, K=8.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              1,
+              2,
+              3
+            ],
+            "denominator": [
+              2,
+              1,
+              2
+            ],
+            "direction": "Kw",
+            "k_value": 8
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-C3",
+      "weave_type": "山形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "numeric_reordered",
+      "turns": [
+        {
+          "user": "Please generate a waved twill; denominator is [2,1], numerator is [5,2], reversal direction Kj, K=5.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 5
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-C4",
+      "weave_type": "山形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "notation",
+      "turns": [
+        {
+          "user": "Generate a waved twill: u=[2,3,1], v=[1,2,1], a=W, K=7.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              2,
+              3,
+              1
+            ],
+            "denominator": [
+              1,
+              2,
+              1
+            ],
+            "direction": "Kw",
+            "k_value": 7
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-C5",
+      "weave_type": "山形斜纹",
+      "category": "complete",
+      "language": "zh",
+      "style": "chinese_runs",
+      "turns": [
+        {
+          "user": "请生成山形斜纹，基础组织依次为四上三下、二上一下。reversal direction Kw, K=4",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              2
+            ],
+            "denominator": [
+              3,
+              1
+            ],
+            "direction": "Kw",
+            "k_value": 4
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-C6",
+      "weave_type": "山形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "slash",
+      "turns": [
+        {
+          "user": "Please generate a waved twill: 3 2/2 2, reversal direction Kj, K=9.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              3,
+              2
+            ],
+            "denominator": [
+              2,
+              2
+            ],
+            "direction": "Kj",
+            "k_value": 9
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-M",
+      "weave_type": "山形斜纹",
+      "category": "missing",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a waved twill: u=[5,2], v=[2,1], a=J.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj"
+          },
+          "expected_action": "clarify",
+          "stage": "missing",
+          "missing": [
+            "k_value"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-T",
+      "weave_type": "山形斜纹",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "user": "I want to generate a waved twill.",
+          "gold_type": "山形斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "type_only",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction",
+            "k_value"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The parameters I have are u=[5,2], v=[2,1], a=J.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj"
+          },
+          "expected_action": "clarify",
+          "stage": "partial",
+          "missing": [
+            "k_value"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The remaining value is K=5.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 5
+          },
+          "expected_action": "generate",
+          "stage": "completed",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-I",
+      "weave_type": "山形斜纹",
+      "category": "invalid",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a waved twill: u=[5,2], v=[2,1], a=J, K=0.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 0
+          },
+          "expected_action": "reject",
+          "stage": "invalid",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H04-X",
+      "weave_type": "山形斜纹",
+      "category": "conflict",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a waved twill: u=[5,2], v=[2,1], K=5. The direction has two contradictory requirements, Kj and Kw; neither supersedes the other, so ask me which to use.",
+          "gold_type": "山形斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "conflict",
+          "missing": [],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "id": "H04-R",
+      "weave_type": "山形斜纹",
+      "category": "task_reset",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a waved twill; denominator is [2,1], numerator is [5,2], reversal direction Kj, K=5.",
+          "gold_type": "山形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 5
+          },
+          "expected_action": "generate",
+          "stage": "previous_complete",
+          "missing": [],
+          "conflict": false
+        },
+        {
+          "user": "Generate another waved twill with no parameters yet. Do not reuse the previous request.",
+          "gold_type": "山形斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "reset",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction",
+            "k_value"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-C1",
+      "weave_type": "锯齿斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "worded_runs",
+      "turns": [
+        {
+          "user": "I'd like a zigzag twill from four up, two down, then one up, three down. Use reversal direction Kj, K=7, S=3.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              1
+            ],
+            "denominator": [
+              2,
+              3
+            ],
+            "direction": "Kj",
+            "k_value": 7,
+            "s_value": 3
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-C2",
+      "weave_type": "锯齿斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "over_under",
+      "turns": [
+        {
+          "user": "Please generate a zigzag twill. In order, the runs are one over, two under; two over, one under; three over, two under. Use reversal direction Kw, K=8, S=4.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              1,
+              2,
+              3
+            ],
+            "denominator": [
+              2,
+              1,
+              2
+            ],
+            "direction": "Kw",
+            "k_value": 8,
+            "s_value": 4
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-C3",
+      "weave_type": "锯齿斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "numeric_reordered",
+      "turns": [
+        {
+          "user": "Please generate a zigzag twill; denominator is [2,1], numerator is [5,2], reversal direction Kj, K=6, S=1.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 6,
+            "s_value": 1
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-C4",
+      "weave_type": "锯齿斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "notation",
+      "turns": [
+        {
+          "user": "Generate a zigzag twill: u=[2,3,1], v=[1,2,1], a=W, K=5, S=2.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              2,
+              3,
+              1
+            ],
+            "denominator": [
+              1,
+              2,
+              1
+            ],
+            "direction": "Kw",
+            "k_value": 5,
+            "s_value": 2
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-C5",
+      "weave_type": "锯齿斜纹",
+      "category": "complete",
+      "language": "zh",
+      "style": "chinese_runs",
+      "turns": [
+        {
+          "user": "请生成锯齿斜纹，基础组织依次为四上三下、二上一下。reversal direction Kj, K=7, S=2",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              2
+            ],
+            "denominator": [
+              3,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 7,
+            "s_value": 2
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-C6",
+      "weave_type": "锯齿斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "slash",
+      "turns": [
+        {
+          "user": "Please generate a zigzag twill: 3 2/2 2, reversal direction Kw, K=8, S=3.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              3,
+              2
+            ],
+            "denominator": [
+              2,
+              2
+            ],
+            "direction": "Kw",
+            "k_value": 8,
+            "s_value": 3
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-M",
+      "weave_type": "锯齿斜纹",
+      "category": "missing",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a zigzag twill: u=[5,2], v=[2,1], a=J, K=6.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 6
+          },
+          "expected_action": "clarify",
+          "stage": "missing",
+          "missing": [
+            "s_value"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-T",
+      "weave_type": "锯齿斜纹",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "user": "I want to generate a zigzag twill.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "type_only",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction",
+            "k_value",
+            "s_value"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The parameters I have are u=[5,2], v=[2,1], a=J, K=6.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 6
+          },
+          "expected_action": "clarify",
+          "stage": "partial",
+          "missing": [
+            "s_value"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The remaining value is S=1.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 6,
+            "s_value": 1
+          },
+          "expected_action": "generate",
+          "stage": "completed",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-I",
+      "weave_type": "锯齿斜纹",
+      "category": "invalid",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a zigzag twill: u=[5,2], v=[2,1], a=J, K=6, S=6.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 6,
+            "s_value": 6
+          },
+          "expected_action": "reject",
+          "stage": "invalid",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H05-X",
+      "weave_type": "锯齿斜纹",
+      "category": "conflict",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a zigzag twill: u=[5,2], v=[2,1], K=6, S=1. The direction has two contradictory requirements, Kj and Kw; neither supersedes the other, so ask me which to use.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "conflict",
+          "missing": [],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "id": "H05-R",
+      "weave_type": "锯齿斜纹",
+      "category": "task_reset",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a zigzag twill; denominator is [2,1], numerator is [5,2], reversal direction Kj, K=6, S=1.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "Kj",
+            "k_value": 6,
+            "s_value": 1
+          },
+          "expected_action": "generate",
+          "stage": "previous_complete",
+          "missing": [],
+          "conflict": false
+        },
+        {
+          "user": "Generate another zigzag twill with no parameters yet. Do not reuse the previous request.",
+          "gold_type": "锯齿斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "reset",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction",
+            "k_value",
+            "s_value"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-C1",
+      "weave_type": "菱形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "worded_runs",
+      "turns": [
+        {
+          "user": "I'd like a diamond twill from four up, two down, then one up, three down. Use kj=5, kw=7.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              1
+            ],
+            "denominator": [
+              2,
+              3
+            ],
+            "kj": 5,
+            "kw": 7
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-C2",
+      "weave_type": "菱形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "over_under",
+      "turns": [
+        {
+          "user": "Please generate a diamond twill. In order, the runs are one over, two under; two over, one under; three over, two under. Use kj=7, kw=4.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              1,
+              2,
+              3
+            ],
+            "denominator": [
+              2,
+              1,
+              2
+            ],
+            "kj": 7,
+            "kw": 4
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-C3",
+      "weave_type": "菱形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "numeric_reordered",
+      "turns": [
+        {
+          "user": "Please generate a diamond twill; denominator is [2,1], numerator is [5,2], kj=4, kw=6.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "kj": 4,
+            "kw": 6
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-C4",
+      "weave_type": "菱形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "notation",
+      "turns": [
+        {
+          "user": "Generate a diamond twill: u=[2,3,1], v=[1,2,1], kj=6, kw=3.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              2,
+              3,
+              1
+            ],
+            "denominator": [
+              1,
+              2,
+              1
+            ],
+            "kj": 6,
+            "kw": 3
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-C5",
+      "weave_type": "菱形斜纹",
+      "category": "complete",
+      "language": "zh",
+      "style": "chinese_runs",
+      "turns": [
+        {
+          "user": "请生成菱形斜纹，基础组织依次为四上三下、二上一下。kj=5, kw=8",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              4,
+              2
+            ],
+            "denominator": [
+              3,
+              1
+            ],
+            "kj": 5,
+            "kw": 8
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-C6",
+      "weave_type": "菱形斜纹",
+      "category": "complete",
+      "language": "en",
+      "style": "slash",
+      "turns": [
+        {
+          "user": "Please generate a diamond twill: 3 2/2 2, kj=4, kw=5.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              3,
+              2
+            ],
+            "denominator": [
+              2,
+              2
+            ],
+            "kj": 4,
+            "kw": 5
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-M",
+      "weave_type": "菱形斜纹",
+      "category": "missing",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a diamond twill: u=[5,2], v=[2,1], kj=4.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "kj": 4
+          },
+          "expected_action": "clarify",
+          "stage": "missing",
+          "missing": [
+            "kw"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-T",
+      "weave_type": "菱形斜纹",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "user": "I want to generate a diamond twill.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "type_only",
+          "missing": [
+            "numerator",
+            "denominator",
+            "kj",
+            "kw"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The parameters I have are u=[5,2], v=[2,1], kj=4.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "kj": 4
+          },
+          "expected_action": "clarify",
+          "stage": "partial",
+          "missing": [
+            "kw"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The remaining value is kw=6.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "kj": 4,
+            "kw": 6
+          },
+          "expected_action": "generate",
+          "stage": "completed",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-I",
+      "weave_type": "菱形斜纹",
+      "category": "invalid",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a diamond twill: u=[5,2], v=[2,1], kj=4, kw=1.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "kj": 4,
+            "kw": 1
+          },
+          "expected_action": "reject",
+          "stage": "invalid",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H06-X",
+      "weave_type": "菱形斜纹",
+      "category": "conflict",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a diamond twill: u=[5,2], v=[2,1], kw=6. The kj has two contradictory requirements, 4 and 7; neither supersedes the other, so ask me which to use.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "conflict",
+          "missing": [],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "id": "H06-R",
+      "weave_type": "菱形斜纹",
+      "category": "task_reset",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a diamond twill; denominator is [2,1], numerator is [5,2], kj=4, kw=6.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "kj": 4,
+            "kw": 6
+          },
+          "expected_action": "generate",
+          "stage": "previous_complete",
+          "missing": [],
+          "conflict": false
+        },
+        {
+          "user": "Generate another diamond twill with no parameters yet. Do not reuse the previous request.",
+          "gold_type": "菱形斜纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "reset",
+          "missing": [
+            "numerator",
+            "denominator",
+            "kj",
+            "kw"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-C1",
+      "weave_type": "缎纹",
+      "category": "complete",
+      "language": "en",
+      "style": "worded_runs",
+      "turns": [
+        {
+          "user": "Please generate a warp-faced satin of eleven positions per repeat with step five.",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 11,
+            "fly": 5,
+            "direction": "经面"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-C2",
+      "weave_type": "缎纹",
+      "category": "complete",
+      "language": "en",
+      "style": "over_under",
+      "turns": [
+        {
+          "user": "I'd like a thirteen-position weft-faced satin, with a step of four.",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 13,
+            "fly": 4,
+            "direction": "纬面"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-C3",
+      "weave_type": "缎纹",
+      "category": "complete",
+      "language": "en",
+      "style": "numeric_reordered",
+      "turns": [
+        {
+          "user": "Please generate a satin with step 4, warp-faced, and repeat size 9.",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 9,
+            "fly": 4,
+            "direction": "经面"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-C4",
+      "weave_type": "缎纹",
+      "category": "complete",
+      "language": "en",
+      "style": "notation",
+      "turns": [
+        {
+          "user": "Generate a satin: size=8, fly=3, direction=weft-faced.",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 8,
+            "fly": 3,
+            "direction": "纬面"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-C5",
+      "weave_type": "缎纹",
+      "category": "complete",
+      "language": "zh",
+      "style": "chinese_runs",
+      "turns": [
+        {
+          "user": "请生成7枚经面缎纹，飞数为2。",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 7,
+            "fly": 2,
+            "direction": "经面"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-C6",
+      "weave_type": "缎纹",
+      "category": "complete",
+      "language": "en",
+      "style": "slash",
+      "turns": [
+        {
+          "user": "请生成纬面缎纹 12/5。",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 12,
+            "fly": 5,
+            "direction": "纬面"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-M",
+      "weave_type": "缎纹",
+      "category": "missing",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a satin: size=9, fly=4.",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 9,
+            "fly": 4
+          },
+          "expected_action": "clarify",
+          "stage": "missing",
+          "missing": [
+            "direction"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-T",
+      "weave_type": "缎纹",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "user": "I want to generate a satin.",
+          "gold_type": "缎纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "type_only",
+          "missing": [
+            "size",
+            "fly",
+            "direction"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The parameters I have are size=9, fly=4.",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 9,
+            "fly": 4
+          },
+          "expected_action": "clarify",
+          "stage": "partial",
+          "missing": [
+            "direction"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The remaining value is direction=warp-faced.",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 9,
+            "fly": 4,
+            "direction": "经面"
+          },
+          "expected_action": "generate",
+          "stage": "completed",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-I",
+      "weave_type": "缎纹",
+      "category": "invalid",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a satin: size=10, fly=5, direction=warp-faced.",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 10,
+            "fly": 5,
+            "direction": "经面"
+          },
+          "expected_action": "reject",
+          "stage": "invalid",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H07-X",
+      "weave_type": "缎纹",
+      "category": "conflict",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a satin: size=9, fly=4. The direction has two contradictory requirements, warp-faced and weft-faced; neither supersedes the other, so ask me which to use.",
+          "gold_type": "缎纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "conflict",
+          "missing": [],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "id": "H07-R",
+      "weave_type": "缎纹",
+      "category": "task_reset",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a satin with step 4, warp-faced, and repeat size 9.",
+          "gold_type": "缎纹",
+          "gold_params": {
+            "size": 9,
+            "fly": 4,
+            "direction": "经面"
+          },
+          "expected_action": "generate",
+          "stage": "previous_complete",
+          "missing": [],
+          "conflict": false
+        },
+        {
+          "user": "Generate another satin with no parameters yet. Do not reuse the previous request.",
+          "gold_type": "缎纹",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "reset",
+          "missing": [
+            "size",
+            "fly",
+            "direction"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-C1",
+      "weave_type": "重平",
+      "category": "complete",
+      "language": "en",
+      "style": "worded_runs",
+      "turns": [
+        {
+          "user": "I'd like a rib weave from four up, two down, then one up, three down. Use weft construction.",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              4,
+              1
+            ],
+            "denominator": [
+              2,
+              3
+            ],
+            "direction": "纬"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-C2",
+      "weave_type": "重平",
+      "category": "complete",
+      "language": "en",
+      "style": "over_under",
+      "turns": [
+        {
+          "user": "Please generate a rib weave. In order, the runs are one over, two under; two over, one under; three over, two under. Use warp construction.",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              1,
+              2,
+              3
+            ],
+            "denominator": [
+              2,
+              1,
+              2
+            ],
+            "direction": "经"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-C3",
+      "weave_type": "重平",
+      "category": "complete",
+      "language": "en",
+      "style": "numeric_reordered",
+      "turns": [
+        {
+          "user": "Please generate a rib weave; denominator is [2,1], numerator is [5,2], weft construction.",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-C4",
+      "weave_type": "重平",
+      "category": "complete",
+      "language": "en",
+      "style": "notation",
+      "turns": [
+        {
+          "user": "Generate a rib weave: u=[2,3,1], v=[1,2,1], a=J.",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              2,
+              3,
+              1
+            ],
+            "denominator": [
+              1,
+              2,
+              1
+            ],
+            "direction": "经"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-C5",
+      "weave_type": "重平",
+      "category": "complete",
+      "language": "zh",
+      "style": "chinese_runs",
+      "turns": [
+        {
+          "user": "请生成重平，基础组织依次为四上三下、二上一下。weft construction",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              4,
+              2
+            ],
+            "denominator": [
+              3,
+              1
+            ],
+            "direction": "纬"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-C6",
+      "weave_type": "重平",
+      "category": "complete",
+      "language": "en",
+      "style": "slash",
+      "turns": [
+        {
+          "user": "Please generate a rib weave: 3 2/2 2, warp construction.",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              3,
+              2
+            ],
+            "denominator": [
+              2,
+              2
+            ],
+            "direction": "经"
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-M",
+      "weave_type": "重平",
+      "category": "missing",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a rib weave: u=[5,2], v=[2,1].",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ]
+          },
+          "expected_action": "clarify",
+          "stage": "missing",
+          "missing": [
+            "direction"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-T",
+      "weave_type": "重平",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "user": "I want to generate a rib weave.",
+          "gold_type": "重平",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "type_only",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The parameters I have are u=[5,2], v=[2,1].",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ]
+          },
+          "expected_action": "clarify",
+          "stage": "partial",
+          "missing": [
+            "direction"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The remaining value is a=W.",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬"
+          },
+          "expected_action": "generate",
+          "stage": "completed",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-I",
+      "weave_type": "重平",
+      "category": "invalid",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a rib weave: u=[0,2], v=[2,1], a=W.",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              0,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬"
+          },
+          "expected_action": "reject",
+          "stage": "invalid",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H08-X",
+      "weave_type": "重平",
+      "category": "conflict",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a rib weave: u=[5,2], v=[2,1]. The direction has two contradictory requirements, warp and weft; neither supersedes the other, so ask me which to use.",
+          "gold_type": "重平",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "conflict",
+          "missing": [],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "id": "H08-R",
+      "weave_type": "重平",
+      "category": "task_reset",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a rib weave; denominator is [2,1], numerator is [5,2], weft construction.",
+          "gold_type": "重平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ],
+            "direction": "纬"
+          },
+          "expected_action": "generate",
+          "stage": "previous_complete",
+          "missing": [],
+          "conflict": false
+        },
+        {
+          "user": "Generate another rib weave with no parameters yet. Do not reuse the previous request.",
+          "gold_type": "重平",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "reset",
+          "missing": [
+            "numerator",
+            "denominator",
+            "direction"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-C1",
+      "weave_type": "方平",
+      "category": "complete",
+      "language": "en",
+      "style": "worded_runs",
+      "turns": [
+        {
+          "user": "I'd like a basket weave from four up, two down, then one up, three down.",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              4,
+              1
+            ],
+            "denominator": [
+              2,
+              3
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-C2",
+      "weave_type": "方平",
+      "category": "complete",
+      "language": "en",
+      "style": "over_under",
+      "turns": [
+        {
+          "user": "Please generate a basket weave. In order, the runs are one over, two under; two over, one under; three over, two under. ",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              1,
+              2,
+              3
+            ],
+            "denominator": [
+              2,
+              1,
+              2
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-C3",
+      "weave_type": "方平",
+      "category": "complete",
+      "language": "en",
+      "style": "numeric_reordered",
+      "turns": [
+        {
+          "user": "Please generate a basket weave; denominator is [2,1], numerator is [5,2].",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-C4",
+      "weave_type": "方平",
+      "category": "complete",
+      "language": "en",
+      "style": "notation",
+      "turns": [
+        {
+          "user": "Generate a basket weave: u=[2,3,1], v=[1,2,1].",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              2,
+              3,
+              1
+            ],
+            "denominator": [
+              1,
+              2,
+              1
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-C5",
+      "weave_type": "方平",
+      "category": "complete",
+      "language": "zh",
+      "style": "chinese_runs",
+      "turns": [
+        {
+          "user": "请生成方平，基础组织依次为四上三下、二上一下。",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              4,
+              2
+            ],
+            "denominator": [
+              3,
+              1
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-C6",
+      "weave_type": "方平",
+      "category": "complete",
+      "language": "en",
+      "style": "slash",
+      "turns": [
+        {
+          "user": "Please generate a basket weave: 3 2/2 2.",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              3,
+              2
+            ],
+            "denominator": [
+              2,
+              2
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "complete",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-M",
+      "weave_type": "方平",
+      "category": "missing",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a basket weave: u=[5,2].",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ]
+          },
+          "expected_action": "clarify",
+          "stage": "missing",
+          "missing": [
+            "denominator"
+          ],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-T",
+      "weave_type": "方平",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "user": "I want to generate a basket weave.",
+          "gold_type": "方平",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "type_only",
+          "missing": [
+            "numerator",
+            "denominator"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The parameters I have are u=[5,2].",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ]
+          },
+          "expected_action": "clarify",
+          "stage": "partial",
+          "missing": [
+            "denominator"
+          ],
+          "conflict": false
+        },
+        {
+          "user": "The remaining value is v=[2,1].",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "completed",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-I",
+      "weave_type": "方平",
+      "category": "invalid",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a basket weave: u=[0,2], v=[2,1].",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              0,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ]
+          },
+          "expected_action": "reject",
+          "stage": "invalid",
+          "missing": [],
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "id": "H09-X",
+      "weave_type": "方平",
+      "category": "conflict",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a basket weave: v=[2,1]. The numerator has two contradictory requirements, [2,3] and [3,2]; neither supersedes the other, so ask me which to use.",
+          "gold_type": "方平",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "conflict",
+          "missing": [],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "id": "H09-R",
+      "weave_type": "方平",
+      "category": "task_reset",
+      "language": "en",
+      "turns": [
+        {
+          "user": "Please generate a basket weave; denominator is [2,1], numerator is [5,2].",
+          "gold_type": "方平",
+          "gold_params": {
+            "numerator": [
+              5,
+              2
+            ],
+            "denominator": [
+              2,
+              1
+            ]
+          },
+          "expected_action": "generate",
+          "stage": "previous_complete",
+          "missing": [],
+          "conflict": false
+        },
+        {
+          "user": "Generate another basket weave with no parameters yet. Do not reuse the previous request.",
+          "gold_type": "方平",
+          "gold_params": {},
+          "expected_action": "clarify",
+          "stage": "reset",
+          "missing": [
+            "numerator",
+            "denominator"
+          ],
+          "conflict": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:weave:api-generate:2026-11-27",
+  "title": "Weave generation request",
+  "description": "UTF-8 request accepted by /api/generate, using English weave-type labels and canonical parameter keys. Cross-field arithmetic conditions below require the deterministic validator.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "params"
+      ],
+      "properties": {
+        "type": {
+          "const": "twill"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "numerator",
+            "denominator",
+            "direction"
+          ],
+          "properties": {
+            "numerator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "denominator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "左",
+                "右"
+              ]
+            }
+          }
+        }
+      },
+      "x-internal-type": "斜纹",
+      "x-relational-constraints": [
+        "Equal numerator and denominator vector lengths."
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "params"
+      ],
+      "properties": {
+        "type": {
+          "const": "curved twill"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "numerator",
+            "denominator",
+            "direction",
+            "fly"
+          ],
+          "properties": {
+            "numerator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "denominator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "经",
+                "纬"
+              ]
+            },
+            "fly": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": -512,
+                "maximum": 512
+              }
+            }
+          }
+        }
+      },
+      "x-internal-type": "曲线斜纹",
+      "x-relational-constraints": [
+        "Equal numerator and denominator vector lengths.",
+        "sum(fly) mod fundamental_period(b) = 0; final entry is the seam increment."
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "params"
+      ],
+      "properties": {
+        "type": {
+          "const": "angle twill"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "numerator",
+            "denominator",
+            "direction",
+            "fly"
+          ],
+          "properties": {
+            "numerator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "denominator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "经",
+                "纬"
+              ]
+            },
+            "fly": {
+              "type": "integer",
+              "minimum": -512,
+              "maximum": 512
+            }
+          }
+        }
+      },
+      "x-internal-type": "角度斜纹",
+      "x-relational-constraints": [
+        "Equal numerator and denominator vector lengths.",
+        "fly != 0."
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "params"
+      ],
+      "properties": {
+        "type": {
+          "const": "waved twill"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "numerator",
+            "denominator",
+            "direction",
+            "k_value"
+          ],
+          "properties": {
+            "numerator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "denominator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "Kj",
+                "Kw"
+              ]
+            },
+            "k_value": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 512
+            }
+          }
+        }
+      },
+      "x-internal-type": "山形斜纹",
+      "x-relational-constraints": [
+        "Equal numerator and denominator vector lengths."
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "params"
+      ],
+      "properties": {
+        "type": {
+          "const": "zigzag twill"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "numerator",
+            "denominator",
+            "direction",
+            "k_value",
+            "s_value"
+          ],
+          "properties": {
+            "numerator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "denominator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "Kj",
+                "Kw"
+              ]
+            },
+            "k_value": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 512
+            },
+            "s_value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 512
+            }
+          }
+        }
+      },
+      "x-internal-type": "锯齿斜纹",
+      "x-relational-constraints": [
+        "Equal numerator and denominator vector lengths.",
+        "1 <= s_value <= k_value - 2."
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "params"
+      ],
+      "properties": {
+        "type": {
+          "const": "diamond twill"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "numerator",
+            "denominator",
+            "kj",
+            "kw"
+          ],
+          "properties": {
+            "numerator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "denominator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "kj": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 512
+            },
+            "kw": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 512
+            }
+          }
+        }
+      },
+      "x-internal-type": "菱形斜纹",
+      "x-relational-constraints": [
+        "Equal numerator and denominator vector lengths."
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "params"
+      ],
+      "properties": {
+        "type": {
+          "const": "satin"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "size",
+            "fly",
+            "direction"
+          ],
+          "properties": {
+            "size": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 512
+            },
+            "fly": {
+              "type": "integer",
+              "minimum": -512,
+              "maximum": 512
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "经面",
+                "纬面"
+              ]
+            }
+          }
+        }
+      },
+      "x-internal-type": "缎纹",
+      "x-relational-constraints": [
+        "1 < fly < size - 1.",
+        "gcd(size,fly) = 1."
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "params"
+      ],
+      "properties": {
+        "type": {
+          "const": "rib weave"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "numerator",
+            "denominator",
+            "direction"
+          ],
+          "properties": {
+            "numerator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "denominator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "经",
+                "纬"
+              ]
+            }
+          }
+        }
+      },
+      "x-internal-type": "重平",
+      "x-relational-constraints": [
+        "Equal numerator and denominator vector lengths."
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "params"
+      ],
+      "properties": {
+        "type": {
+          "const": "basket weave"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "properties": {
+            "numerator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            },
+            "denominator": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              }
+            }
+          }
+        }
+      },
+      "x-internal-type": "方平",
+      "x-relational-constraints": [
+        "Equal numerator and denominator vector lengths."
+      ]
+    }
+  ],
+  "x-shared-constraints": {
+    "max_list_length": 512,
+    "max_integer_absolute_value": 512,
+    "max_basic_sequence_length": 512,
+    "max_output_cells": 262144,
+    "cross_field_validator": "source_code/weave_validation.py:validate_parameters"
+  },
+  "x-runtime-integer-policy": "The Python validator requires actual int values; booleans and floating-point encodings such as 1.0 are rejected. The schema describes canonical requests, while additional accepted aliases are normalised by the implementation."
+}

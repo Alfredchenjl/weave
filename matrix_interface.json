@@ -1,0 +1,25 @@
+{
+  "type": "matrix",
+  "weave_type": "English weave-type label",
+  "matrix": "numeric 0/1 nested row arrays",
+  "axis_assignment": {
+    "rows": "weft",
+    "columns": "warp"
+  },
+  "index_origin": 0,
+  "storage_origin": "top-left",
+  "storage_direction": {
+    "rows": "top-to-bottom",
+    "columns": "left-to-right"
+  },
+  "textile_origin": "bottom-left",
+  "face": "displayed reference face",
+  "states": {
+    "1": "warp over",
+    "0": "weft over"
+  },
+  "repeat_dimensions": "Derived from row count and row length; not separately transmitted by the current API.",
+  "minimal_repeat_not_asserted": true,
+  "colour_repeat_separate": true,
+  "independent_system_interoperability_tested": false
+}

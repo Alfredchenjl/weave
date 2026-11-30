@@ -1,0 +1,34 @@
+{
+  "package_version": "2026-11-27",
+  "historical_numerical_environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "os": "Windows 11, 64 bit, build 26220.5770"
+  },
+  "package_replay_environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26220-SP0",
+    "windows_build": "26220.5770",
+    "packages": {
+      "numpy": "2.3.5",
+      "Flask": "3.1.3",
+      "Flask-CORS": "6.0.5",
+      "requests": "2.34.2",
+      "Pillow": "13.0.0"
+    },
+    "full_lock": "requirements.txt",
+    "figure_reader_scope": "Pillow verifies embedded PNG cells, not an application-backend dependency."
+  },
+  "application_version_scope": "Application packages were installed and tested for this package on 2026-11-27; their versions are not assigned retrospectively to historical screenshots or online experiments.",
+  "deployment_scope": "Local Flask application verification only; no Gunicorn or production deployment verification.",
+  "llm_network_calls_during_package_verification": 0,
+  "adacad_regeneration": {
+    "node": "24.22.1",
+    "typescript": "5.9.2",
+    "mathjs": "15.1.0",
+    "pnpm": "11.25.0",
+    "installation": "pnpm install --frozen-lockfile --ignore-scripts",
+    "isolated_dependency_resolution": "Executed without NODE_PATH or references to the original working directory.",
+    "original_operations_reproduced": 18
+  }
+}
